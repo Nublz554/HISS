@@ -36,7 +36,7 @@ class AssetGraphRenderTest(unittest.TestCase):
 
     def test_tree_lines_are_emitted_not_dropped(self):
         for a in AM.record_scope({"engagement": "lab", "allow": []},
-                                 target="192.168.56.1"):
+                                 target="192.0.2.1"):
             AM.append_asset(a)
         assets = AM.load_assets("lab", path=self.root / "lab.jsonl")
         tree = AM.tree(assets)
@@ -47,19 +47,19 @@ class AssetGraphRenderTest(unittest.TestCase):
             all_lines += lines
         self.assertTrue(all_lines, "BUG: nodes existed but produced zero rendered lines")
         rendered = "\n".join(all_lines)
-        self.assertIn("192.168.56.1", rendered)
+        self.assertIn("192.0.2.1", rendered)
 
     def test_endpoint_renders_nested_under_host_with_finding(self):
         for a in AM.record_scope({"engagement": "lab", "allow": []},
-                                 target="192.168.56.1"):
+                                 target="192.0.2.1"):
             AM.append_asset(a)
-        AM.anchor_finding("lab", "F-x", host="192.168.56.1",
+        AM.anchor_finding("lab", "F-x", host="192.0.2.1",
                           endpoint="/rest/products/search")
         assets = AM.load_assets("lab", path=self.root / "lab.jsonl")
         tree = AM.tree(assets)
         rendered = "\n".join(
             ln for n in tree.values() for ln in LV._render_tree(n))
-        self.assertIn("[ip] 192.168.56.1", rendered)
+        self.assertIn("[ip] 192.0.2.1", rendered)
         self.assertIn("rest/products/search", rendered)
         self.assertIn("(1 finding)", rendered)
 
