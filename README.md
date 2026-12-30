@@ -27,7 +27,23 @@ target + written scope ──► HISS ──► asset graph + evidence-backed fi
 - **Session-seeded authed testing** — test past a WAF the way a real user acts, without bypassing anything.
 - **Evidence, not vibes** — findings are anchored to exact assets with the request/response that proved them.
 
-## 🚀 30-second demo
+## 🚀 One-line setup
+
+Windows:
+```bat
+git clone https://github.com/Nublz554/HISS && cd HISS && start.bat
+```
+Linux / macOS / WSL:
+```sh
+git clone https://github.com/Nublz554/HISS && cd HISS && ./install.sh
+```
+
+Creates a venv, checks prerequisites, and tells you the one thing to set (`HERMES_CHAT`,
+so the limbs can dispatch through the runtime). HISS core is standard-library only —
+no heavy deps. Optional engines (ffuf, nmap, nuclei, dora, PentAGI, Strix) are external,
+brought up separately.
+
+## 🚀 30-second run
 ```bash
 git clone https://github.com/Nublz554/HISS
 cd HISS

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hiss"
+version = "1.0.0"
+description = "HISS - Hierarchical Intelligence Scoring System: autonomous, scope-enforced, evidence-backed multi-agent security-testing board."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+# HISS core is standard-library only. Optional engines (ffuf, nmap, nuclei, dora,
+# PentAGI, Strix) are external binaries or separate repos and are NOT pulled here.
+dependencies = []
