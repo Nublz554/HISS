@@ -36,7 +36,10 @@ python live_view.py --graph        # watch the asset tree grow in a second termi
 ```
 
 ## 🔭 See it run
-*[ add a terminal demo GIF here — screen-recording of `live_view --graph` during a live authorized run ]*
+
+A live HISS run assembling its asset graph — recon to a 481-endpoint tree, live:
+
+![HISS live_view --graph demo](assets/hiss_demo.gif)
 
 > **Autonomous.** **Enforced.** **Credited.** HISS drives upstream engines (PentAGI, Strix, Kali tooling,
 > `dora`) — full third-party attribution below. MIT. For **authorized** testing only.

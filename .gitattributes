@@ -1,0 +1,5 @@
+# Binary assets - never apply text/line-ending conversions
+*.gif binary
+*.png binary
+*.jpg binary
+*.jpeg binary
