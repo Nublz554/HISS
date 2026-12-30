@@ -1,0 +1,6 @@
+{
+  "provider": "llm",
+  "model": "model-default",
+  "env_file": ".env",
+  "notes": "Set LLM provider/model via environment; repo carries no routing creds."
+}

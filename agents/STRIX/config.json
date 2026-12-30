@@ -1,0 +1,36 @@
+{
+  "agent_name": "STRIX",
+  "model_assignment": "reflection/beam-1.0-501b-a23b:free",
+  "paid_model": false,
+  "description": "Gated autonomous pentester. Runs Strix against ONE in-scope host and files what it finds UNVALIDATED. Finds and proves; does not report.",
+  "tools": {
+    "strix": {
+      "command": "C:/Users/{USER}/tools/venv/Scripts/python.exe {REPO_ROOT}/HISS/hiss_strix.py --target {target} --budget 3.0",
+      "requires": [
+        "strix",
+        "docker"
+      ],
+      "output_format": "json",
+      "timeout": 1800,
+      "note": "ONE host per call, by construction -- Strix's own repeated --target and --target-list fan out across hosts, which the live engagement artifact forbids ('5 req/s self-imposed. Never fan out.'). Scan depth is derived from the frozen scope, not chosen: lab gets 'standard', an authorised program target gets 'quick', and 'deep' (documented at 1-4 hours of broad dynamic validation) must be asked for by name and is refused outright on a program target. Every run carries a BOTH a budget cap and a turn cap, because Strix spends LLM tokens on its own account, outside scripts/spend_check.py. The turn cap is the brake that actually holds: the first crAPI run proved --max-budget-usd is inert behind a proxy that reports no cost (LiteLLM logged 'cost estimate unavailable', Strix showed Cost $0.0000) and the run reached 16.6M input tokens before the PROVIDER's credit balance stopped it with a 402. Turns need no cost model. FINDINGS COME BACK UNVALIDATED: Strix validates with a working PoC, which is stronger than a scanner's banner match and is still one automated tool's word. Artifacts are stamped validated=false and the engagement artifact requires a manual reproduction of anything an automated tool reports, so EYES reproduces before anything is reported. Needs a RUNNING DOCKER DAEMON; the wrapper checks up front and refuses by name rather than failing 40 minutes in."
+    }
+  },
+  "memory_structure": {
+    "findings": [],
+    "unvalidated_candidates": [],
+    "validation_queue": [],
+    "hosts_tested": []
+  },
+  "communication": {
+    "parent": "LOGIC",
+    "report_frequency": "batch_5_findings",
+    "format": "structured_json",
+    "handoff": "EYES -- nothing this limb produces is reportable until independently reproduced"
+  },
+  "constraints": {
+    "one_host_per_dispatch": true,
+    "note": "NO capability narrowing is declared, and that is deliberate rather than an oversight. limb_denied_capabilities reads constraints; declaring nothing means this limb keeps the FULL base, because it genuinely needs both network-egress and a shell -- running the tool IS the capability. Every other limb can be narrowed (EYES holds read_mode_only and no_active_requests). STRIX cannot, so its boundary is the dispatch gate and the wrapper's one-host budget-capped shape, not a reduced toolset. Do not 'fix' this by adding no_network here: it would refuse the only thing this limb exists to do."
+  },
+  "tier": "utility",
+  "max_seconds": 1800
+}

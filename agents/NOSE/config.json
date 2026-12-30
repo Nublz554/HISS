@@ -1,0 +1,79 @@
+{
+  "agent_name": "NOSE",
+  "model_assignment": "stepfun/step-3.7-flash:free",
+  "paid_model": false,
+  "description": "Enumeration and simple curl requests for endpoint discovery",
+  "tools": {
+    "nuclei": {
+      "command": "C:/Users/{USER}/tools/bin/nuclei.exe -u {url} -t {template} -silent -jsonl -rate-limit {rate} -duc -ni",
+      "output_format": "jsonl",
+      "rate_limit_rps": 5
+    },
+    "curl": {
+      "command": "C:/Windows/System32/curl.exe -s -w \"\\n%{http_code}\" -o NUL {url}",
+      "output_format": "text"
+    },
+    "nikto": {
+      "command": "C:/Users/{USER}/tools/bin/nikto.cmd -h {url} -Tuning 123b -ask no -nointeractive -nocheck -maxtime 2m -output {output}",
+      "output_format": "txt",
+      "timeout": 180,
+      "note": "Tuning cut from 123456789a to 123b (2026-10-28): files, misconfiguration, information disclosure and software identification only. The old set also enabled injection, remote file retrieval, DoS, command execution, SQL injection, file upload and auth brute-forcing -- tests that are either non-qualifying on most programs, a service-degradation risk, or both."
+    },
+    "ffuf": {
+      "command": "C:/Users/{USER}/tools/bin/ffuf.exe -u {url}/FUZZ -w C:/Users/{USER}/tools/wordlists/raft-small-directories-lowercase.txt -mc 200,301,302,403 -ac -rate 5 -of json -o {output}",
+      "output_format": "json",
+      "rate_limit_rps": 5,
+      "note": "Throttled on purpose (2026-10-28). It had NO rate control at all, and a live program that permits scanners usually caps them -- Amazon VRP permits 'limited usage' at 5 req/s per service, Wells Fargo 500, and the ones that forbid it forbid it outright. An unthrottled directory sweep is the single likeliest way to trip a degradation clause or get the IP blocked. 5 matches the strictest stated ceiling we found."
+    },
+    "nmap": {
+      "command": "C:/Users/{USER}/tools/nmap/nmap.exe -sT -Pn -n --top-ports 200 --max-retries 2 --host-timeout 180s -oN {output} {url}",
+      "output_format": "txt",
+      "rate_limit_rps": 5,
+      "timeout": 300
+    },
+    "kali_nikto": {
+      "command": "C:/Users/{USER}/tools/venv/Scripts/python.exe {REPO_ROOT}/HISS/hiss_kali.py --url {url} --tool nikto --limb NOSE",
+      "requires": [
+        "docker"
+      ],
+      "output_format": "json",
+      "timeout": 400,
+      "note": "Web server misconfiguration and known-file scan, capped at 120s in the light profile. Machine output, UNVALIDATED -- EYES reproduces before anything is reported. Timeout is bounded so NOSE's tool budgets stay under this limb's own 1800s ceiling (a runner rule: the ceiling must exceed the sum of the tool budgets)."
+    },
+    "kali_ffuf": {
+      "command": "C:/Users/{USER}/tools/venv/Scripts/python.exe {REPO_ROOT}/HISS/hiss_kali.py --url {url} --tool ffuf --limb NOSE",
+      "requires": [
+        "docker"
+      ],
+      "output_format": "json",
+      "timeout": 440,
+      "note": "Content discovery with a wordlist that must EXIST in the image (the wrapper refuses an empty list rather than reporting 'nothing found'), rate-capped at 20 req/s. Timeout is bounded so NOSE's tool budgets stay under this limb's own 1800s ceiling (a runner rule: the ceiling must exceed the sum of the tool budgets)."
+    },
+    "kali_wpscan": {
+      "command": "C:/Users/{USER}/tools/venv/Scripts/python.exe {REPO_ROOT}/HISS/hiss_kali.py --url {url} --tool wpscan --limb NOSE",
+      "requires": [
+        "docker"
+      ],
+      "output_format": "json",
+      "timeout": 440,
+      "note": "WordPress enumeration: vulnerable plugins and themes, passive plugin detection, no password attack. Timeout is bounded so NOSE's tool budgets stay under this limb's own 1800s ceiling (a runner rule: the ceiling must exceed the sum of the tool budgets)."
+    }
+  },
+  "memory_structure": {
+    "endpoint_data": [],
+    "vuln_indicators": [],
+    "status_codes": []
+  },
+  "communication": {
+    "parent": "LOGIC",
+    "report_frequency": "batch_5_results",
+    "format": "structured_json"
+  },
+  "constraints": {
+    "max_requests_per_minute": 30,
+    "stealth_required": true,
+    "scope_boundary": "{target}.com"
+  },
+  "tier": "utility",
+  "max_seconds": 1800
+}

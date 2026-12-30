@@ -1,0 +1,66 @@
+{
+  "agent_name": "HANDS",
+  "model_assignment": "reflection/beam-1.0-501b-a23b:free",
+  "paid_model": false,
+  "description": "Custom payload engine - throws as far and hard as prime Tom Brady",
+  "tools": {
+    "sqlmap": {
+      "command": "C:/Users/{USER}/tools/venv/Scripts/sqlmap.exe -u {url} --batch --level=2 --risk=1 --threads 1 --banner --current-user --current-db --is-dba --flush-session",
+      "output_format": "json",
+      "timeout": 300,
+      "note": "PROOF ONLY - deliberately NOT --dump. Dumping rows on a live program is over-exploitation and breaches the 'view only your own data' clause most programs carry. Escalate only with explicit authorization. De-escalated 2026-10-28: it was --level=5 --risk=3, tuned for our own lab. On a live program level 5 widens the test set to bounds/time-based probes and risk 3 adds or/AND-based heavy payloads -- exactly the traffic a degradation clause and an 'automated tool excess' clause are written to catch. level=2 risk=1 with one thread still demonstrates a finding without hammering a client's database."
+    },
+    "dalfox": {
+      "command": "C:/Users/{USER}/tools/bin/dalfox.exe url {url} --silence --no-color --output {output}",
+      "output_format": "text",
+      "timeout": 300,
+      "note": "OSS replacement for the retired /opt/burpsuite entry. XSS payload delivery + verification."
+    },
+    "interactsh": {
+      "command": "C:/Users/{USER}/tools/bin/interactsh-client.exe -json -o {output}",
+      "output_format": "jsonl",
+      "timeout": 60,
+      "note": "OSS replacement for burp_collab - out-of-band callback listener. Long-running: start it, take the generated URL, pass it to custom_payloads via --callback, then read {output} for hits. Needs outbound DNS/HTTP to the interactsh server."
+    },
+    "custom_payloads": {
+      "command": "C:/Users/{USER}/tools/venv/Scripts/python.exe C:/Users/{USER}/tools/inject.py --target {url} --type {vuln_type}",
+      "output_format": "json",
+      "timeout": 120
+    },
+    "kali_searchsploit": {
+      "command": "C:/Users/{USER}/tools/venv/Scripts/python.exe {REPO_ROOT}/HISS/hiss_kali.py --query {query} --tool searchsploit --limb HANDS",
+      "requires": [
+        "docker"
+      ],
+      "output_format": "json",
+      "timeout": 120,
+      "note": "Offline exploit-db lookup for a product and version. Touches no target at all -- the wrapper classifies it as offline and runs no scope check because nothing is contacted."
+    },
+    "kali_nmap": {
+      "command": "C:/Users/{USER}/tools/venv/Scripts/python.exe {REPO_ROOT}/HISS/hiss_kali.py --target {target} --tool nmap --profile standard --limb HANDS",
+      "requires": [
+        "docker"
+      ],
+      "output_format": "json",
+      "timeout": 900,
+      "note": "Fuller port and service discovery (top 1000 ports) when preparing an exploit. Same one-host rule as the light profile."
+    }
+  },
+  "memory_structure": {
+    "payload_logs": [],
+    "exploit_results": [],
+    "successful_payloads": []
+  },
+  "communication": {
+    "parent": "LOGIC",
+    "report_frequency": "immediate_on_success",
+    "format": "structured_json"
+  },
+  "constraints": {
+    "max_concurrent_scans": 3,
+    "stealth_required": true,
+    "scope_boundary": "{target}.com"
+  },
+  "tier": "cloud",
+  "max_seconds": 1200
+}

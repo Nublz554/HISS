@@ -1,0 +1,40 @@
+{
+  "agent_name": "EYES",
+  "model_assignment": "ornith/ornith-1.5-122b:free",
+  "paid_model": false,
+  "description": "Post-payload vision and output analysis",
+  "tools": {
+    "jq": {
+      "command": "C:/Users/{USER}/tools/bin/jq.exe {filter} {input_file}",
+      "output_format": "json"
+    },
+    "grep": {
+      "command": "C:/Users/{USER}/{HERMES_DATA}/git/usr/bin/grep.exe -rE '{pattern}' {target_dir}",
+      "output_format": "text"
+    },
+    "custom_parsers": {
+      "command": "C:/Users/{USER}/tools/venv/Scripts/python.exe C:/Users/{USER}/tools/analyze.py --input {data} --type {analysis_type}",
+      "output_format": "json"
+    },
+    "regex_extractor": {
+      "command": "C:/Users/{USER}/tools/venv/Scripts/python.exe C:/Users/{USER}/tools/regex_extract.py --pattern {pattern} --file {file}",
+      "output_format": "text"
+    }
+  },
+  "memory_structure": {
+    "output_analysis": [],
+    "pattern_memory": [],
+    "vulnerability_patterns": []
+  },
+  "communication": {
+    "parent": "LOGIC",
+    "report_frequency": "batch_10_findings",
+    "format": "structured_json"
+  },
+  "constraints": {
+    "read_mode_only": true,
+    "no_active_requests": true
+  },
+  "tier": "local",
+  "max_seconds": 900
+}

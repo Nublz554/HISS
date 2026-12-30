@@ -1,0 +1,611 @@
+{
+  "version": 1,
+  "capabilities": {
+    "http-request": "Send HTTP requests",
+    "http-crawl": "Crawl HTTP targets",
+    "dir-brute": "Brute force directories/files",
+    "template-scan": "Scan using templates (e.g. nuclei)",
+    "port-scan": "Scan for open ports",
+    "service-detect": "Detect service versions",
+    "dns-resolve": "Resolve DNS records",
+    "subdomain-enum": "Enumerate subdomains",
+    "cert-inspect": "Inspect SSL/TLS certificates",
+    "whois": "Perform WHOIS lookups",
+    "url-harvest": "Harvest URLs from various sources",
+    "js-parse": "Parse JavaScript files",
+    "param-fuzz": "Fuzz parameters",
+    "sqli-test": "Test for SQL injection",
+    "xss-test": "Test for Cross-Site Scripting",
+    "ssti-test": "Test for Server-Side Template Injection",
+    "ssrf-test": "Test for Server-Side Request Forgery",
+    "redirect-test": "Test for open redirects",
+    "crlf-test": "Test for CRLF injection",
+    "oob-callback": "Out-of-band callback listener",
+    "auth-test": "Test authentication mechanisms",
+    "authz-test": "Test authorization mechanisms",
+    "session-test": "Test session management",
+    "cve-lookup": "Lookup known CVEs",
+    "secret-scan": "Scan for secrets/keys",
+    "code-review-static": "Perform static code analysis",
+    "dep-audit": "Audit dependencies",
+    "container-scan": "Scan container images",
+    "cloud-enum": "Enumerate cloud resources",
+    "iac-scan": "Scan Infrastructure-as-Code",
+    "ad-enum": "Enumerate Active Directory",
+    "smb-enum": "Enumerate SMB shares",
+    "wireless-scan": "Scan wireless networks",
+    "mobile-static": "Static analysis of mobile apps",
+    "desktop-app-inspect": "Inspect desktop applications",
+    "llm-prompt-inject": "Test LLM prompt injection",
+    "agent-tool-abuse": "Test agent tool abuse",
+    "log-parse": "Parse log files",
+    "json-parse": "Parse JSON data",
+    "regex-extract": "Extract data via regex",
+    "screenshot": "Take screenshots of web pages",
+    "report-render": "Render reports",
+    "diff-compare": "Compare differences between files"
+  },
+  "tools": [
+    {
+      "name": "amass",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\bin\\amass.exe",
+      "declared_in": [
+        "LEGS"
+      ],
+      "capabilities": [
+        "subdomain-enum",
+        "dns-resolve"
+      ],
+      "techniques": [
+        "recon"
+      ],
+      "target_classes": [
+        "network-host"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:amass",
+      "notes": ""
+    },
+    {
+      "name": "cloudflared",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\bin\\cloudflared.exe",
+      "declared_in": [],
+      "capabilities": [],
+      "techniques": [],
+      "target_classes": [],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:cloudflared",
+      "notes": "Tunnel tool, not testing capability"
+    },
+    {
+      "name": "curl",
+      "kind": "binary",
+      "path": "C:\\Windows\\System32\\curl.exe",
+      "declared_in": [
+        "NOSE"
+      ],
+      "capabilities": [
+        "http-request"
+      ],
+      "techniques": [
+        "recon"
+      ],
+      "target_classes": [
+        "web-app",
+        "api"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:curl",
+      "notes": ""
+    },
+    {
+      "name": "custom_parsers",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\venv\\Scripts\\python.exe",
+      "declared_in": [
+        "EYES"
+      ],
+      "capabilities": [
+        "secret-scan",
+        "log-parse",
+        "json-parse"
+      ],
+      "techniques": [],
+      "target_classes": [],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:custom_parsers",
+      "notes": "analyze.py: recognises secret patterns (AWS/GitHub/Slack), JWTs, SQL errors and stack traces in captured output."
+    },
+    {
+      "name": "custom_payloads",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\venv\\Scripts\\python.exe",
+      "declared_in": [
+        "HANDS"
+      ],
+      "capabilities": [
+        "ssti-test",
+        "ssrf-test",
+        "redirect-test",
+        "crlf-test",
+        "xss-test"
+      ],
+      "techniques": [
+        "injection",
+        "parameter-fuzzing"
+      ],
+      "target_classes": [],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:custom_payloads",
+      "notes": "inject.py: non-destructive parameter probes for xss/ssti/ssrf/redirect/crlf, per-run markers, refuses to follow an off-scope redirect."
+    },
+    {
+      "name": "dalfox",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\bin\\dalfox.exe",
+      "declared_in": [
+        "HANDS"
+      ],
+      "capabilities": [
+        "xss-test"
+      ],
+      "techniques": [
+        "injection"
+      ],
+      "target_classes": [
+        "web-app",
+        "api"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:dalfox",
+      "notes": ""
+    },
+    {
+      "name": "ffuf",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\bin\\ffuf.exe",
+      "declared_in": [
+        "NOSE"
+      ],
+      "capabilities": [
+        "dir-brute"
+      ],
+      "techniques": [
+        "web-fuzzing"
+      ],
+      "target_classes": [
+        "web-app",
+        "api"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:ffuf",
+      "notes": ""
+    },
+    {
+      "name": "gau",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\bin\\gau.exe",
+      "declared_in": [
+        "LEGS"
+      ],
+      "capabilities": [
+        "url-harvest"
+      ],
+      "techniques": [
+        "recon"
+      ],
+      "target_classes": [
+        "web-app"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:gau",
+      "notes": ""
+    },
+    {
+      "name": "gobuster",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\bin\\gobuster.exe",
+      "declared_in": [],
+      "capabilities": [
+        "dir-brute"
+      ],
+      "techniques": [
+        "web-fuzzing"
+      ],
+      "target_classes": [
+        "web-app",
+        "api"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:gobuster",
+      "notes": ""
+    },
+    {
+      "name": "grep",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\AppData\\Local\\hermes\\git\\usr\\bin\\grep.exe",
+      "declared_in": [
+        "EYES"
+      ],
+      "capabilities": [
+        "regex-extract",
+        "log-parse"
+      ],
+      "techniques": [],
+      "target_classes": [],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:grep",
+      "notes": "Read-only text search over filed artifacts; the analysis limb's eyes."
+    },
+    {
+      "name": "interactsh-client",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\bin\\interactsh-client.exe",
+      "declared_in": [
+        "HANDS"
+      ],
+      "capabilities": [
+        "oob-callback"
+      ],
+      "techniques": [
+        "injection"
+      ],
+      "target_classes": [
+        "web-app",
+        "api"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:interactsh-client",
+      "notes": "Out-of-band interaction listener. The HANDS limb declares it as 'interactsh'; same binary as this shelf entry, merged here so it is counted once."
+    },
+    {
+      "name": "jq",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\bin\\jq.exe",
+      "declared_in": [
+        "EYES"
+      ],
+      "capabilities": [
+        "json-parse"
+      ],
+      "techniques": [
+        "enumeration"
+      ],
+      "target_classes": [
+        "api"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:jq",
+      "notes": ""
+    },
+    {
+      "name": "nikto",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\bin\\nikto",
+      "declared_in": [
+        "NOSE"
+      ],
+      "capabilities": [
+        "template-scan"
+      ],
+      "techniques": [
+        "enumeration"
+      ],
+      "target_classes": [
+        "web-app"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:nikto",
+      "notes": ""
+    },
+    {
+      "name": "nmap",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\nmap\\nmap.exe",
+      "declared_in": [
+        "NOSE"
+      ],
+      "capabilities": [
+        "port-scan",
+        "service-detect"
+      ],
+      "techniques": [
+        "recon",
+        "service-detection"
+      ],
+      "target_classes": [
+        "network-host"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:nmap",
+      "notes": ""
+    },
+    {
+      "name": "nuclei",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\bin\\nuclei.exe",
+      "declared_in": [
+        "NOSE"
+      ],
+      "capabilities": [
+        "template-scan"
+      ],
+      "techniques": [
+        "enumeration"
+      ],
+      "target_classes": [
+        "web-app",
+        "api"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:nuclei",
+      "notes": ""
+    },
+    {
+      "name": "regex_extractor",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\venv\\Scripts\\python.exe",
+      "declared_in": [
+        "EYES"
+      ],
+      "capabilities": [
+        "regex-extract"
+      ],
+      "techniques": [],
+      "target_classes": [],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:regex_extractor",
+      "notes": "regex_extract.py: general regex extraction from a file or stdin."
+    },
+    {
+      "name": "spiderfoot",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\venv\\Scripts\\python.exe",
+      "declared_in": [
+        "LEGS"
+      ],
+      "capabilities": [
+        "whois",
+        "dns-resolve",
+        "cert-inspect"
+      ],
+      "techniques": [
+        "recon"
+      ],
+      "target_classes": [
+        "network-host"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:spiderfoot",
+      "notes": ""
+    },
+    {
+      "name": "sqlmap",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\venv\\Scripts\\sqlmap.exe",
+      "declared_in": [
+        "HANDS"
+      ],
+      "capabilities": [
+        "sqli-test"
+      ],
+      "techniques": [
+        "injection"
+      ],
+      "target_classes": [
+        "web-app",
+        "api"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:sqlmap",
+      "notes": "",
+      "profiles": {
+        "light": {
+          "flags": [
+            "--level=1",
+            "--risk=1",
+            "--batch",
+            "--banner",
+            "--current-user",
+            "--current-db",
+            "--is-dba"
+          ],
+          "when": "catalog 03 confirmation - proof only, no dump/enumeration/stacked queries",
+          "non_destructive": true
+        },
+        "standard": {
+          "flags": [
+            "--level=2",
+            "--risk=1",
+            "--batch",
+            "--banner",
+            "--current-user",
+            "--current-db"
+          ],
+          "when": "slightly deeper parameter coverage (level 2) still proof-only",
+          "non_destructive": true
+        }
+      }
+    },
+    {
+      "name": "strix",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\venv\\Scripts\\python.exe",
+      "declared_in": [
+        "STRIX"
+      ],
+      "capabilities": [
+        "http-request",
+        "template-scan",
+        "param-fuzz",
+        "sqli-test",
+        "xss-test"
+      ],
+      "techniques": [
+        "recon",
+        "enumeration",
+        "injection",
+        "exploitation"
+      ],
+      "target_classes": [],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:strix",
+      "notes": "Autonomous agent. Capability set is what Strix's own documented toolset can reach through the wrapper, NOT a per-tool measurement; every run is filed validated:false and must be reproduced. One host per dispatch, budget capped."
+    },
+    {
+      "name": "subfinder",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\bin\\subfinder.exe",
+      "declared_in": [
+        "LEGS"
+      ],
+      "capabilities": [
+        "subdomain-enum"
+      ],
+      "techniques": [
+        "recon"
+      ],
+      "target_classes": [
+        "network-host"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "shelf:subfinder",
+      "notes": ""
+    },
+    {
+      "name": "serpent_search",
+      "kind": "binary",
+      "path": "C:\\Users\\{USER}\\tools\\venv\\Scripts\\python.exe",
+      "declared_in": [],
+      "capabilities": [
+        "cve-lookup"
+      ],
+      "techniques": [
+        "enumeration"
+      ],
+      "target_classes": [
+        "network-host"
+      ],
+      "cost": "free",
+      "install_kind": "bundled",
+      "available_on_host": true,
+      "source": "board:serpent_search.py",
+      "notes": "Offline CVE lookup against the local cve.db snapshot (NVD+KEV+EPSS). PROPOSES ONLY: it never contacts a target, never installs and never wires, and it reaches the network only with the explicit --online flag (hard-capped at 3 requests, 7s apart). Existence of a CVE is not applicability to a host."
+    },
+    {
+      "name": "dora",
+      "kind": "binary",
+      "path": "dora",
+      "declared_in": [
+        "HANDS"
+      ],
+      "capabilities": [
+        "code-review-static",
+        "diff-compare"
+      ],
+      "techniques": [
+        "code-review"
+      ],
+      "target_classes": [
+        "local-codebase"
+      ],
+      "cost": "free",
+      "install_kind": "external",
+      "available_on_host": false,
+      "source": "upstream:butttons/dora (MIT)",
+      "notes": "static codebase-graph CLI; import-verified refs/impact/health; prebuilt darwin/linux only, no Windows binary (Blood source build needs >14GB RAM, this host 8GB) - available on POSIX swarm hosts only"
+    }
+  ],
+  "service_gaps": {
+    "ssh-client": {
+      "tool": "plink.exe",
+      "provenance": "Putty portable"
+    },
+    "sql-client": {
+      "tool": null,
+      "provenance": "REAL GAP -- sqlmap is NOT a sql client (it does injection, not connect-and-query), which is exactly the distinction tests/test_capability_gap.py exists to protect. A portable psql (postgresql-client) or mssql-cli would fill it."
+    },
+    "redis-client": {
+      "tool": "redis-cli (portable)",
+      "provenance": "redis-windows"
+    },
+    "mongo-client": {
+      "tool": "mongosh (portable)",
+      "provenance": "mongodb-shell"
+    },
+    "smb-client": {
+      "tool": "smbclient (portable)",
+      "provenance": "samba-portable"
+    },
+    "ldap-client": {
+      "tool": "ldapsearch (portable)",
+      "provenance": "openldap-portable"
+    },
+    "ftp-client": {
+      "tool": "curl",
+      "provenance": "already on host"
+    },
+    "imap-client": {
+      "tool": "curl",
+      "provenance": "already on host"
+    },
+    "smtp-client": {
+      "tool": "curl",
+      "provenance": "already on host"
+    },
+    "snmp-client": {
+      "tool": "snmpwalk (portable)",
+      "provenance": "net-snmp-portable"
+    },
+    "rdp-client": {
+      "tool": "xfreerdp (portable)",
+      "provenance": "freerdp-portable"
+    },
+    "vnc-client": {
+      "tool": "tightvnc (portable)",
+      "provenance": "tightvnc-portable"
+    }
+  }
+}

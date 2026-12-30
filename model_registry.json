@@ -1,0 +1,38 @@
+{
+  "conglomerate": {
+    "local": [
+      "poolside/laguna-s-2.1",
+      "mimo-v2.6-flash-free"
+    ],
+    "utility": [
+      "mimo-v2.6-flash-free"
+    ],
+    "cloud": [
+      "meta/muse-spark-1.3",
+      "xiaomi/mimo-v2.5"
+    ],
+    "strategist": [
+      "meta/muse-spark-1.3",
+      "nvidia/nemotron-3-ultra-550b-a55b:free"
+    ],
+    "operator": [
+      "poolside/laguna-s-2.1",
+      "mimo-v2.6-flash-free"
+    ]
+  },
+  "caps": {
+    "poolside/laguna-s-2.1": 8192,
+    "poolside/laguna-xs-2.1": 8192,
+    "mimo-v2.6-flash-free": 4000,
+    "meta/muse-spark-1.3": 8000,
+    "xiaomi/mimo-v2.5": 8000,
+    "nvidia/nemotron-3-ultra-550b-a55b:free": 8000
+  },
+  "weekly_limits": {
+    "poolside/laguna-s-2.1": 262000,
+    "mimo-v2.6-flash-free": 300000,
+    "meta/muse-spark-1.3": 150000,
+    "nvidia/nemotron-3-ultra-550b-a55b:free": 150000,
+    "xiaomi/mimo-v2.5": 150000
+  }
+}

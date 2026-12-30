@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*hiss*
+.env
+scope_active*.json
+model_registry.local.*
+temp_evidence*/
+*.lock
+runner.log
+listener.log
+audit.jsonl
+{REPO_ROOT}/
+.pytest_cache/
+__pycache__/

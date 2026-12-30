@@ -1,0 +1,68 @@
+{
+  "agent_name": "LEGS",
+  "description": "Passive reconnaissance and surface mapping",
+  "model_assignment": "stepfun/step-3.7-flash:free",
+  "paid_model": false,
+  "skills": [
+    "subdomain_enum",
+    "directory_brute",
+    "endpoint_discovery"
+  ],
+  "tools": {
+    "spiderfoot": {
+      "command": "C:/Users/{USER}/tools/venv/Scripts/python.exe C:/Users/{USER}/tools/src/spiderfoot/sf.py -m sfp_dnsresolve,sfp_whois,sfp_dnsraw,sfp_sslcert -s {target} -o json > {output}",
+      "output_format": "json",
+      "rate_limit_rps": 10,
+      "timeout": 120
+    },
+    "amass": {
+      "command": "C:/Users/{USER}/tools/bin/amass.exe enum -passive -d {target} -oA {output}",
+      "output_format": "txt",
+      "timeout": 360
+    },
+    "subfinder": {
+      "command": "C:/Users/{USER}/tools/bin/subfinder.exe -d {target} -silent -o {output}",
+      "output_format": "txt"
+    },
+    "gau": {
+      "command": "C:/Users/{USER}/tools/bin/gau.exe --subs --threads 10 {target} > {output}",
+      "output_format": "txt",
+      "rate_limit_rps": 5
+    },
+    "kali_nmap": {
+      "command": "C:/Users/{USER}/tools/venv/Scripts/python.exe {REPO_ROOT}/HISS/hiss_kali.py --target {target} --tool nmap --profile light --limb LEGS",
+      "requires": [
+        "docker"
+      ],
+      "output_format": "json",
+      "timeout": 900,
+      "note": "Port and service discovery inside the shared Kali toolbox, light profile (top 100 ports, 100 pkt/s cap). Fixed command, no free-form flags: the limb chooses the TOOL and the PROFILE, never the command line. Scope is re-checked inside the wrapper and any host in the command that is not the target is refused."
+    },
+    "kali_whatweb": {
+      "command": "C:/Users/{USER}/tools/venv/Scripts/python.exe {REPO_ROOT}/HISS/hiss_kali.py --url {url} --tool whatweb --limb LEGS",
+      "requires": [
+        "docker"
+      ],
+      "output_format": "json",
+      "timeout": 300,
+      "note": "Technology fingerprinting (aggression 1) inside the Kali toolbox."
+    }
+  },
+  "memory_structure": {
+    "recon_findings": [],
+    "target_maps": [],
+    "subdomain_lists": []
+  },
+  "communication": {
+    "parent": "LOGIC",
+    "report_frequency": "after_each_tool",
+    "format": "structured_json"
+  },
+  "constraints": {
+    "max_requests_per_minute": 40,
+    "stealth_required": true,
+    "scope_boundary": "{target}.com"
+  },
+  "tier": "local",
+  "max_seconds": 1800
+}

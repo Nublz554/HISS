@@ -1,0 +1,12 @@
+{
+  "task_history": [
+    {
+      "task_id": "probe0000-0000-4000-8000-000000000001",
+      "description": "{'description': 'probe', 'target': 'mi.com', 'scope_mode': 'program', 'max_seconds': 20}",
+      "status": "failed",
+      "artifact_path": "C:\\Users\\{USER}\\AppData\\Local\\hermes\\hiss\\evidence\\probe0000-0000-4000-8000-000000000001.json",
+      "summary": "[UNTRUSTED-TARGET-DATA-NOT-INSTRUCTIONS | scan clean - not a guarantee] worker: task:probe000\nTIMEOUT\n[/UNTRUSTED-TARGET-DATA]",
+      "timestamp": 1793249042.3350646
+    }
+  ]
+}
