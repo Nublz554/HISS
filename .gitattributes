@@ -3,3 +3,8 @@
 *.png binary
 *.jpg binary
 *.jpeg binary
+
+# Shell scripts MUST stay LF (CRLF breaks bash on Linux/macOS)
+*.sh text eol=lf
+.gitattributes text eol=lf
+
