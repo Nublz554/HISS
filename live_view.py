@@ -243,6 +243,7 @@ USAGE = """live_view.py -- every limb's worker output, visible at once
   --tools             show the REAL commands and responses (from the session transcript)
   --graph             live asset-tree view of one engagement (run in a 2nd cmd beside --tools)
   --engagement <name> with --graph: which store to render (default: most recent)
+  --progress          with --graph: live ASCII discovery bar (fills as recon lands)
   --replay            print what is already on disk, labelled, then exit
   --idle-exit <secs>  stop after this long with no new output (default: never, until Ctrl-C)
   --plain             strip ANSI colour
@@ -258,7 +259,7 @@ activity lines when it is not attached to a terminal, so for the actual commands
 """
 
 KNOWN_FLAGS = {"--replay", "--plain", "--colour", "--tools", "--abort", "--resume",
-               "--help", "-h", "--graph", "--engagement"}
+               "--help", "-h", "--graph", "--engagement", "--progress"}
 
 
 # -- tool activity, from the session transcript --------------------------------------
@@ -481,7 +482,7 @@ def _clear_screen():
     sys.stdout.flush()
 
 
-def graph_view(engagement=None, idle_exit=None, poll=2.0, max_depth=8):
+def graph_view(engagement=None, idle_exit=None, poll=2.0, max_depth=8, progress=False):
     """Live-updating asset tree for one engagement. Report-only.
 
     Redraws the whole tree on a timer from the append-only JSONL store, so a
@@ -489,6 +490,11 @@ def graph_view(engagement=None, idle_exit=None, poll=2.0, max_depth=8):
     If no store exists yet it WAITS and retries rather than exiting, so you can
     launch the view before a dispatch and it picks the store up as soon as one
     is seeded.
+
+    progress=True renders a live discovery bar: it fills toward the highest
+    endpoint/subdomain count seen this session, so it genuinely climbs while
+    recon is landing and plateaus when discovery settles. Real counts, no
+    invented target.
     """
     import asset_model as AM
     printed_wait = False
@@ -513,6 +519,8 @@ def graph_view(engagement=None, idle_exit=None, poll=2.0, max_depth=8):
         break
     print("asset graph: %s  (%s)   Ctrl-C to stop" % (engagement, path))
     last_output = time.time()
+    seen_max = 0      # highest discovery count observed this session
+    stable = 0        # consecutive polls with no growth (to label an idle plateau)
     try:
         while True:
             assets = AM.load_assets(engagement, path=path)
@@ -523,6 +531,16 @@ def graph_view(engagement=None, idle_exit=None, poll=2.0, max_depth=8):
             print("ASSET GRAPH  %s" % engagement)
             print("coverage: " + ", ".join("%s=%d" % (k, n) for k, n in cov.items() if n))
             print("anchored findings: %d" % sum(len(f) for f in anchors.values()))
+            # Live discovery progress: fill toward the best count seen this session.
+            if progress:
+                n_now = cov.get("endpoint", 0) + cov.get("subdomain", 0)
+                if n_now > seen_max:
+                    seen_max = n_now
+                    stable = 0
+                else:
+                    stable += 1
+                frac = 0.0 if seen_max == 0 else n_now / seen_max
+                _print_progress_bar(frac, n_now, seen_max, stable)
             if tree:
                 print("-" * 50)
                 for node in tree.values():
@@ -538,6 +556,24 @@ def graph_view(engagement=None, idle_exit=None, poll=2.0, max_depth=8):
     except KeyboardInterrupt:
         print("\nstopped")
         return 0
+
+
+def _print_progress_bar(frac, n_now, seen_max, stable, width=46):
+    """Draw an ASCII discovery bar: [####....] 64% (endpoint+subdomain discovery)."""
+    width = max(10, int(width))
+    filled = int(round(frac * width))
+    bar = "#" * filled + "-" * (width - filled)
+    pct = int(round(frac * 100))
+    state = ""
+    if stable >= 2 and seen_max and n_now >= seen_max:
+        state = "  (plateau - discovery settled at %d)" % seen_max
+    elif stable >= 2:
+        state = "  (no new assets this poll set)" if seen_max else "  (waiting for discovery)"
+    pad = (246 - len("discovery [%s] %d%%%s" % (bar, pct, state)))
+    if pad > 0:
+        pad = 0
+    print("discovery [%s] %3d%%%s" % (bar, pct, state))
+
 
 
 def main(argv):
@@ -589,7 +625,7 @@ def main(argv):
                 print("--engagement needs a store name")
                 return 0
         try:
-            return graph_view(engagement=eng)
+            return graph_view(engagement=eng, progress=("--progress" in args))
         except KeyboardInterrupt:
             print("\nstopped")
             return 0

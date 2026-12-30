@@ -36,7 +36,7 @@ class AssetGraphRenderTest(unittest.TestCase):
 
     def test_tree_lines_are_emitted_not_dropped(self):
         for a in AM.record_scope({"engagement": "lab", "allow": []},
-                                 target="192.0.2.1"):
+                                 target="192.168.56.1"):
             AM.append_asset(a)
         assets = AM.load_assets("lab", path=self.root / "lab.jsonl")
         tree = AM.tree(assets)
@@ -47,19 +47,19 @@ class AssetGraphRenderTest(unittest.TestCase):
             all_lines += lines
         self.assertTrue(all_lines, "BUG: nodes existed but produced zero rendered lines")
         rendered = "\n".join(all_lines)
-        self.assertIn("192.0.2.1", rendered)
+        self.assertIn("192.168.56.1", rendered)
 
     def test_endpoint_renders_nested_under_host_with_finding(self):
         for a in AM.record_scope({"engagement": "lab", "allow": []},
-                                 target="192.0.2.1"):
+                                 target="192.168.56.1"):
             AM.append_asset(a)
-        AM.anchor_finding("lab", "F-x", host="192.0.2.1",
+        AM.anchor_finding("lab", "F-x", host="192.168.56.1",
                           endpoint="/rest/products/search")
         assets = AM.load_assets("lab", path=self.root / "lab.jsonl")
         tree = AM.tree(assets)
         rendered = "\n".join(
             ln for n in tree.values() for ln in LV._render_tree(n))
-        self.assertIn("[ip] 192.0.2.1", rendered)
+        self.assertIn("[ip] 192.168.56.1", rendered)
         self.assertIn("rest/products/search", rendered)
         self.assertIn("(1 finding)", rendered)
 
@@ -80,6 +80,42 @@ class AssetGraphRenderTest(unittest.TestCase):
         fut2 = time.time() + 60
         os.utime(d / "bracketlane-owner-webreview.jsonl", (fut2, fut2))
         self.assertEqual(LV._most_recent_engagement(), "bracketlane-owner-webreview")
+
+
+class ProgressBarTest(unittest.TestCase):
+    """The --progress discovery bar renders from REAL counts and labels a plateau."""
+
+    def _render(self, frac, n_now, seen_max, stable):
+        import contextlib
+        import io
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            LV._print_progress_bar(frac, n_now, seen_max, stable)
+        return buf.getvalue()
+
+    def test_empty_state_says_waiting(self):
+        out = self._render(0.0, 0, 0, 2)
+        self.assertIn("discovery [", out)
+        self.assertIn("waiting for discovery", out)
+
+    def test_half_progress_renders_percent_and_fill(self):
+        # 50 of 100 endpoints: bar should be ~half # and show 50%.
+        out = self._render(0.5, 50, 100, 0)
+        self.assertIn("50%", out)
+        hashes = out.count("#")
+        dashes = out.count("-")
+        self.assertGreater(hashes, 0)
+        self.assertGreater(dashes, 0)
+
+    def test_full_marks_plateau(self):
+        out = self._render(1.0, 481, 481, 3)
+        self.assertIn("100%", out)
+        self.assertIn("plateau", out)
+
+    def test_growth_resets_plateau(self):
+        # A new asset arrives: stable=0 means no plateau label yet.
+        out = self._render(1.0, 481, 481, 0)
+        self.assertNotIn("plateau", out)
 
 
 if __name__ == "__main__":
